@@ -1,0 +1,115 @@
+/* styles/globals.css */
+:root {
+  --max-w: 1100px;
+  --gap: 16px;
+  --card-bg: #fff;
+  --muted: #666;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  padding: 0;
+  background: #f5f7fb;
+  color: #111;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.title {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.form {
+  background: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  max-width: 720px;
+  box-shadow: 0 8px 20px rgba(14, 30, 37, 0.06);
+  display: grid;
+  gap: 12px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+.form input[type="text"],
+.form input[type="file"],
+.form input[type="email"],
+.form input[type="tel"],
+.form textarea {
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid #d8dde6;
+  border-radius: 6px;
+  outline: none;
+}
+.form textarea { min-height: 80px; resize: vertical; }
+
+.error { color: #b00020; font-size: 12px; margin-top: 6px; }
+
+.btn {
+  padding: 10px 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: fit-content;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Grid for cards */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(14,30,37,0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.imgWrap {
+  height: 180px;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.imgWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.info { padding: 12px; flex: 1; }
+.name { margin:0 0 6px 0; font-size: 16px; }
+.city { margin:0 0 6px 0; color: var(--muted); font-size: 13px; }
+.address { margin:0; font-size: 13px; color: #333; }
